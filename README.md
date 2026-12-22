@@ -18,8 +18,13 @@ pnpm dev
 
 ## Scripts
 
-| Kommando     | Beskrivning                    |
-| ------------ | ------------------------------ |
-| `pnpm dev`   | Startar utvecklingsservern     |
-| `pnpm build` | Bygger för produktion          |
-| `pnpm start` | Kör det byggda projektet lokalt |
+| Kommando            | Beskrivning                               |
+| ------------------- | ----------------------------------------- |
+| `pnpm dev`          | Startar utvecklingsservern                |
+| `pnpm build`        | Bygger för produktion                     |
+| `pnpm start`        | Kör det byggda projektet lokalt           |
+| `pnpm lint`         | Kör ESLint                                |
+| `pnpm typecheck`    | Typkontroll med TypeScript                |
+| `pnpm test`         | Kör testerna med Vitest                   |
+| `pnpm format`       | Formaterar koden med Prettier             |
+| `pnpm format:check` | Kontrollerar formateringen utan att ändra |
