@@ -23,9 +23,11 @@ Kör alltid pnpm, aldrig npm eller yarn. Tester ligger bredvid koden som `*.test
 
 ```text
 docs/SPEC.md                 # specifikationen
+docs/design/                 # designreferens (preview.html) och loggans förlaga
 .github/workflows/ci.yml     # CI-jobbet ci
 src/app/                     # sajten (routes, layout, globals.css)
 src/app/admin/[[...tool]]/   # Sanity Studio
+src/lib/                     # ren logik med tester
 src/sanity/                  # scheman, klient, GROQ-queries
 scripts/                     # engångsskript, t.ex. seed
 ```
@@ -37,14 +39,20 @@ Grundreglerna för teknik och design står i SPEC under Teknik och Design. Utöv
 - Kodkommentarer, identifierare och commits skrivs på engelska. All text som syns på sajten och i Studion skrivs på svenska.
 - Använd inte `any` eller `@ts-ignore`.
 - Komponenter är serverkomponenter som standard. Lägg till `"use client"` bara när komponenten behöver interaktivitet.
-- Färger och typsnitt hämtas från tokens i `@theme`, aldrig som hårdkodade hex-värden i komponenterna.
+- Färger och typsnitt hämtas från tokens i `globals.css`, aldrig som hårdkodade hex-värden i komponenterna.
 - Det som SPEC kallar hårdkodat ligger i koden. Allt annat innehåll hämtas från Sanity.
+
+## Fråga först
+
+- **npm-paket:** Fråga innan du lägger till ett paket som inte står i SPEC eller issuen. Föreslå gärna paket.
+- **Sanity production:** Skriv aldrig till datasetet `production` utan att fråga. Undantaget är seed-skriptet i #38, som körs en gång.
+- **Schemafält:** Säg till innan ett schemafält som har innehåll tas bort eller döps om.
 
 ## Arbetsflöde per issue
 
-1. **Grilla först.** Läs issuen och SPEC. Om något är oklart, saknas eller avviker från SPEC frågar du användaren innan du skriver kod. Är issuen tydlig går du direkt vidare.
+1. **Grilla först.** Flytta issuen till In Progress på [projektboardet](https://github.com/users/Burra17/projects/9). Läs issuen, SPEC och, för UI, [previewn](docs/design/preview.html). Om något är oklart, saknas eller avviker från SPEC frågar du användaren innan du skriver kod. Är issuen tydlig går du direkt vidare. I #16, #17, #26 och #27 visar du alltid en plan och får den godkänd innan du skriver kod.
 2. **Branch.** Skapa en branch från en uppdaterad `main` med namnet `<typ>/<issue>-<kort-slug>`, till exempel `feat/21-hero`.
-3. **Implementera** tills issuens "Klart när"-punkter är uppfyllda.
+3. **Implementera** tills issuens "Klart när"-punkter är uppfyllda. Ren logik i `src/lib/` skrivs med TDD: testet först. Det gäller särskilt #27.
 4. **Code review.** Granska din egen diff med `/code-review` och åtgärda det som kommer upp.
 5. **Användaren testar lokalt.** Stanna här och be användaren testa. Du committar ingenting innan användaren har godkänt.
 6. **Commit och PR.** Uppdatera först den dokumentation som påverkas av ändringen: `README.md`, `CLAUDE.md` och `docs/SPEC.md`. Committa sedan enligt Conventional Commits på engelska, pusha och öppna en PR. PR-titeln skrivs på engelska som en Conventional Commit, eftersom den blir committens titel på `main`. PR-beskrivningen skrivs på svenska och innehåller `Closes #<nr>`. Använd `/pr` för PR-texten.

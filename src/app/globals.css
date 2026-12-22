@@ -1,3 +1,19 @@
 @import "tailwindcss";
 
-/* Design tokens (palette, fonts) are added in #9. */
+/* Palette from docs/design/preview.html, added on top of Tailwind's default colors. */
+@theme {
+  --color-linen: #faf9f6;
+  --color-forest: #2c4c3b;
+  --color-forest-light: #3a634d;
+  --color-forest-dark: #20382b;
+  --color-ochre: #c89f5d;
+  --color-ochre-soft: #fbf5ea;
+  --color-ochre-text: #7c5821;
+  --color-charcoal: #1f2937;
+}
+
+/* Font variables are set on <html> by next/font in layout.tsx. */
+@theme inline {
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}

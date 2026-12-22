@@ -54,11 +54,23 @@ Kontaktformulär, YouTube eller livesändning, Swish och gåvor (redaktören til
 
 En Sanity-webhook revaliderar berörda sidor direkt vid publicering. Sidorna revalideras dessutom automatiskt varje timme, så att passerade händelser försvinner.
 
+`cacheComponents` är på i `next.config.ts`. Datahämtningen cachas därför med `"use cache"`, `cacheTag` (som webhooken revaliderar) och `cacheLife` (timintervallet), inte med `export const revalidate`.
+
 ## Design
 
-- Palett från previewn: `linen` `#FAF9F6`, `forest` `#2C4C3B` (light `#3A634D`, dark `#20382B`), `ochre` `#C89F5D` (soft `#FBF5EA`, text `#7C5821`), `charcoal` `#1F2937`. Paletten definieras i Tailwind v4 `@theme`.
-- Typsnitt: Lora för rubriker och Inter för brödtext, laddade lokalt via `next/font`.
-- **Logga:** EFS-symbolen som inline-SVG med `currentColor`, mörkgrön i headern och vit i footern. Det återstår att bekräfta med EFS att symbolen får visas enfärgad.
+Designreferensen är previewn i [docs/design/preview.html](design/preview.html). Den styr utseende, avstånd och texter. Där previewn och SPEC skiljer sig gäller SPEC:
+
+- "Visa hela kalendern" länkar till `/kalender` i stället för att fälla ut fler händelser.
+- Ingen inloggningslänk och ingen admin-dialog.
+- Hitta hit är en statisk karta med två knappar, ingen inbäddad karta.
+- Bilderna laddas upp till Sanity. Ingen hotlinking från Unsplash.
+
+Övrigt:
+
+- Färgpar som inte klarar WCAG AA-kontrast justeras, även om de kommer från previewn.
+- Palett från previewn: `linen` `#FAF9F6`, `forest` `#2C4C3B` (light `#3A634D`, dark `#20382B`), `ochre` `#C89F5D` (soft `#FBF5EA`, text `#7C5821`), `charcoal` `#1F2937`. Paletten definieras i Tailwind v4 `@theme`, ovanpå Tailwinds standardpalett. Gråtoner och ljusgult tas från standardpaletten (`stone`, `amber`), precis som i previewn.
+- Typsnitt: Lora för rubriker och Inter för brödtext, via `next/font/google`. Typsnitten hämtas vid bygget och serveras från sajtens egen domän, så besökarens webbläsare anropar aldrig Google.
+- **Logga:** EFS-symbolen som inline-SVG med `currentColor`, mörkgrön i headern och vit i footern. Förlagan är den blå PNG:en i [docs/design/efs-logo.png](design/efs-logo.png). Någon SVG finns inte, så symbolen ritas om i #10. Det återstår att bekräfta med EFS att symbolen får visas enfärgad. Säger EFS nej visas den blå.
 - Favicon och delningsbild genereras via `icon.tsx` och `opengraph-image.tsx`.
 
 ## SEO och analys
@@ -82,6 +94,6 @@ Metadata per sida, `sitemap.ts`, `robots.ts` (blockerar `/admin`), JSON-LD (`Chu
 
 ## Öppna frågor
 
-- Får EFS-symbolen visas enfärgad, och finns den som SVG?
+- Får EFS-symbolen visas enfärgad? Om inte visas den blå.
 - Ska Swish eller gåvor finnas med? Redaktören bestämmer.
 - Riktig adress, telefon, Facebook-URL och riktiga bilder.
