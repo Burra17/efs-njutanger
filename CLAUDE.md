@@ -6,16 +6,16 @@ Hemsida för EFS Njutånger med Next.js (App Router), TypeScript, Tailwind CSS v
 
 ## Kommandon
 
-| Kommando            | Vad det gör                             |
-| ------------------- | --------------------------------------- |
-| `pnpm dev`          | Utvecklingsserver på port 3000          |
-| `pnpm build`        | Produktionsbygge                        |
-| `pnpm start`        | Kör det byggda projektet lokalt         |
-| `pnpm lint`         | ESLint                                  |
-| `pnpm typecheck`    | Typkontroll med `tsc --noEmit`          |
-| `pnpm test`         | Vitest, en körning                      |
-| `pnpm format`       | Formaterar allt med Prettier            |
-| `pnpm format:check` | Kontrollerar formatering utan att ändra |
+| Kommando            | Vad det gör                                 |
+| ------------------- | ------------------------------------------- |
+| `pnpm dev`          | Utvecklingsserver på port 3000              |
+| `pnpm build`        | Produktionsbygge                            |
+| `pnpm start`        | Kör det byggda projektet lokalt             |
+| `pnpm lint`         | ESLint                                      |
+| `pnpm typecheck`    | Genererar Next-typer och kör `tsc --noEmit` |
+| `pnpm test`         | Vitest, en körning                          |
+| `pnpm format`       | Formaterar allt med Prettier                |
+| `pnpm format:check` | Kontrollerar formatering utan att ändra     |
 
 Kör alltid pnpm, aldrig npm eller yarn. Tester ligger bredvid koden som `*.test.ts`.
 
@@ -23,6 +23,7 @@ Kör alltid pnpm, aldrig npm eller yarn. Tester ligger bredvid koden som `*.test
 
 ```text
 docs/SPEC.md                 # specifikationen
+.github/workflows/ci.yml     # CI-jobbet ci
 src/app/                     # sajten (routes, layout, globals.css)
 src/app/admin/[[...tool]]/   # Sanity Studio
 src/sanity/                  # scheman, klient, GROQ-queries
@@ -48,7 +49,7 @@ Grundreglerna för teknik och design står i SPEC under Teknik och Design. Utöv
 5. **Användaren testar lokalt.** Stanna här och be användaren testa. Du committar ingenting innan användaren har godkänt.
 6. **Commit och PR.** Uppdatera först den dokumentation som påverkas av ändringen: `README.md`, `CLAUDE.md` och `docs/SPEC.md`. Committa sedan enligt Conventional Commits på engelska, pusha och öppna en PR på svenska med `Closes #<nr>`. Använd `/pr` för PR-texten.
    - Ingen attribution: inga `Co-Authored-By`-rader och ingen rad om "Generated with Claude Code", varken i commits eller i PR:er.
-7. **CI och merge.** `main` är skyddad: en PR krävs, och CI måste vara grön innan merge. Om CI blir röd på PR:en fixar du det. Mergen gör användaren själv, med squash merge. Du mergar aldrig.
+7. **CI och merge.** `main` är skyddad: en PR krävs, och CI-jobbet `ci` ([.github/workflows/ci.yml](.github/workflows/ci.yml)) måste vara grönt innan merge. Om CI blir röd på PR:en fixar du det. Mergen gör användaren själv, med squash merge. Du mergar aldrig.
 
 ## Definition of done
 

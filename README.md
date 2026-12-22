@@ -28,3 +28,7 @@ pnpm dev
 | `pnpm test`         | Kör testerna med Vitest                   |
 | `pnpm format`       | Formaterar koden med Prettier             |
 | `pnpm format:check` | Kontrollerar formateringen utan att ändra |
+
+## CI
+
+GitHub Actions kör kontrollerna i tabellen ovan (utom `dev`, `start` och `format`) på varje PR och vid push till `main` ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
