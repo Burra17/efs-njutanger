@@ -47,9 +47,9 @@ Grundreglerna för teknik och design står i SPEC under Teknik och Design. Utöv
 3. **Implementera** tills issuens "Klart när"-punkter är uppfyllda.
 4. **Code review.** Granska din egen diff med `/code-review` och åtgärda det som kommer upp.
 5. **Användaren testar lokalt.** Stanna här och be användaren testa. Du committar ingenting innan användaren har godkänt.
-6. **Commit och PR.** Uppdatera först den dokumentation som påverkas av ändringen: `README.md`, `CLAUDE.md` och `docs/SPEC.md`. Committa sedan enligt Conventional Commits på engelska, pusha och öppna en PR på svenska med `Closes #<nr>`. Använd `/pr` för PR-texten.
+6. **Commit och PR.** Uppdatera först den dokumentation som påverkas av ändringen: `README.md`, `CLAUDE.md` och `docs/SPEC.md`. Committa sedan enligt Conventional Commits på engelska, pusha och öppna en PR. PR-titeln skrivs på engelska som en Conventional Commit, eftersom den blir committens titel på `main`. PR-beskrivningen skrivs på svenska och innehåller `Closes #<nr>`. Använd `/pr` för PR-texten.
    - Ingen attribution: inga `Co-Authored-By`-rader och ingen rad om "Generated with Claude Code", varken i commits eller i PR:er.
-7. **CI och merge.** `main` är skyddad: en PR krävs, och CI-jobbet `ci` ([.github/workflows/ci.yml](.github/workflows/ci.yml)) måste vara grönt innan merge. Om CI blir röd på PR:en fixar du det. Mergen gör användaren själv, med squash merge. Du mergar aldrig.
+7. **CI och merge.** `main` är skyddad enligt SPEC under Arbetssätt. CI-jobbet `ci` ([.github/workflows/ci.yml](.github/workflows/ci.yml)) måste vara grönt innan merge. Om CI blir röd på PR:en fixar du det. Mergen gör användaren själv, med squash merge. Du mergar aldrig.
 
 ## Definition of done
 
