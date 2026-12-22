@@ -37,6 +37,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      # Generated Sanity types must match the schema and queries in the commit.
+      - name: Check generated Sanity types
+        run: |
+          pnpm typegen
+          git diff --exit-code src/sanity/types.ts
       - run: pnpm typecheck
       - run: pnpm format:check
       - run: pnpm test

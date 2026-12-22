@@ -6,16 +6,17 @@ Hemsida för EFS Njutånger med Next.js (App Router), TypeScript, Tailwind CSS v
 
 ## Kommandon
 
-| Kommando            | Vad det gör                                 |
-| ------------------- | ------------------------------------------- |
-| `pnpm dev`          | Utvecklingsserver på port 3000              |
-| `pnpm build`        | Produktionsbygge                            |
-| `pnpm start`        | Kör det byggda projektet lokalt             |
-| `pnpm lint`         | ESLint                                      |
-| `pnpm typecheck`    | Genererar Next-typer och kör `tsc --noEmit` |
-| `pnpm test`         | Vitest, en körning                          |
-| `pnpm format`       | Formaterar allt med Prettier                |
-| `pnpm format:check` | Kontrollerar formatering utan att ändra     |
+| Kommando            | Vad det gör                                       |
+| ------------------- | ------------------------------------------------- |
+| `pnpm dev`          | Utvecklingsserver på port 3000                    |
+| `pnpm build`        | Produktionsbygge                                  |
+| `pnpm start`        | Kör det byggda projektet lokalt                   |
+| `pnpm lint`         | ESLint                                            |
+| `pnpm typecheck`    | Genererar Next-typer och kör `tsc --noEmit`       |
+| `pnpm typegen`      | Genererar Sanity-typer till `src/sanity/types.ts` |
+| `pnpm test`         | Vitest, en körning                                |
+| `pnpm format`       | Formaterar allt med Prettier                      |
+| `pnpm format:check` | Kontrollerar formatering utan att ändra           |
 
 Kör alltid pnpm, aldrig npm eller yarn. Tester ligger bredvid koden som `*.test.ts`.
 
@@ -32,7 +33,7 @@ src/app/admin/[[...tool]]/   # Sanity Studio
 src/assets/                  # statiska bilder som importeras, t.ex. kartbilden
 src/components/              # delade komponenter, t.ex. Logo
 src/lib/                     # ren logik med tester
-src/sanity/                  # scheman, klient, GROQ-queries
+src/sanity/                  # scheman, klient, GROQ-queries och genererade typer
 scripts/                     # engångsskript, t.ex. seed
 ```
 
