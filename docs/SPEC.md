@@ -24,7 +24,7 @@ Kontaktformulär, YouTube eller livesändning, Swish och gåvor (redaktören til
 
 ## Sanity och redigering
 
-- **Studio** på `/admin`. Ingen synlig länk på sajten. Inloggning med Google via Sanity. Redaktörer: utvecklaren och redaktören.
+- **Studio** på `/admin`. Ingen synlig länk på sajten. Inloggning via Sanity, till exempel med Google eller GitHub. Redaktörer: utvecklaren och redaktören.
 - **Fast struktur**, ingen sidbyggare. Rich text bara i Om oss, och då begränsad till fetstil, kursiv, länk och punktlista.
 - **Studio-struktur på svenska:** Startsida · Kalender · Verksamheter · Inställningar. Varje fält har en svensk beskrivning.
 
@@ -82,7 +82,7 @@ Metadata per sida, `sitemap.ts`, `robots.ts` (blockerar `/admin`), JSON-LD (`Chu
 
 - Next.js (App Router), TypeScript (strict), Tailwind CSS v4, Sanity (gratisplan), Vercel (Hobby; villkoren ses över före lansering).
 - pnpm och Node 24 LTS. ESLint och Prettier (med Tailwind-plugin). Vitest för ren logik.
-- Ett enda repo: sajten i `src/app`, Studion i `src/app/admin/[[...tool]]`, Sanity-kod i `src/sanity/` och engångsskript i `scripts/`.
+- Ett enda repo: sajten i `src/app/(site)`, Studion i `src/app/admin/[[...tool]]`, Sanity-kod i `src/sanity/` och engångsskript i `scripts/`.
 - Kodkommentarer på engelska. All text på sajten på svenska.
 
 ## Arbetssätt
