@@ -27,6 +27,7 @@ docs/design/                 # designreferens (preview.html) och loggans förlag
 .github/workflows/ci.yml     # CI-jobbet ci
 src/app/                     # sajten (routes, layout, globals.css)
 src/app/admin/[[...tool]]/   # Sanity Studio
+src/components/              # delade komponenter, t.ex. Logo
 src/lib/                     # ren logik med tester
 src/sanity/                  # scheman, klient, GROQ-queries
 scripts/                     # engångsskript, t.ex. seed
