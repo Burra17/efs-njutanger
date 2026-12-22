@@ -70,7 +70,7 @@ Designreferensen är previewn i [docs/design/preview.html](design/preview.html).
 - Färgpar som inte klarar WCAG AA-kontrast justeras, även om de kommer från previewn.
 - Palett från previewn: `linen` `#FAF9F6`, `forest` `#2C4C3B` (light `#3A634D`, dark `#20382B`), `ochre` `#C89F5D` (soft `#FBF5EA`, text `#7C5821`), `charcoal` `#1F2937`. Paletten definieras i Tailwind v4 `@theme`, ovanpå Tailwinds standardpalett. Gråtoner och ljusgult tas från standardpaletten (`stone`, `amber`), precis som i previewn.
 - Typsnitt: Lora för rubriker och Inter för brödtext, via `next/font/google`. Typsnitten hämtas vid bygget och serveras från sajtens egen domän, så besökarens webbläsare anropar aldrig Google.
-- **Logga:** EFS-symbolen som inline-SVG med `currentColor`, mörkgrön i headern och vit i footern. Förlagan är den blå PNG:en i [docs/design/efs-logo.png](design/efs-logo.png). Någon SVG finns inte, så symbolen ritas om i #10. Det återstår att bekräfta med EFS att symbolen får visas enfärgad. Säger EFS nej visas den blå.
+- **Logga:** EFS-symbolen som inline-SVG med `currentColor`, mörkgrön i headern och vit i footern. EFS har godkänt att symbolen visas enfärgad. Komponenten `Logo` i `src/components/logo.tsx` är vektoriserad från den blå PNG:en i [docs/design/efs-logo.png](design/efs-logo.png), eftersom det inte fanns någon SVG.
 - Favicon och delningsbild genereras via `icon.tsx` och `opengraph-image.tsx`.
 
 ## SEO och analys
@@ -94,6 +94,5 @@ Metadata per sida, `sitemap.ts`, `robots.ts` (blockerar `/admin`), JSON-LD (`Chu
 
 ## Öppna frågor
 
-- Får EFS-symbolen visas enfärgad? Om inte visas den blå.
 - Ska Swish eller gåvor finnas med? Redaktören bestämmer.
 - Riktig adress, telefon, Facebook-URL och riktiga bilder.
