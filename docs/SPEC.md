@@ -30,13 +30,13 @@ Kontaktformulär, YouTube eller livesändning, Swish och gåvor (redaktören til
 
 ### Dokumenttyper
 
-| Typ | Innehåll |
-| --- | --- |
-| `siteSettings` (singleton) | Adress, e-post, telefon, Facebook-URL, kartlänk, standardvärden för SEO |
-| `homePage` (singleton) | Hero (etikett, rubrik, ingress, bild\*), introtext för kalendern, introtext för verksamhet, Om oss (brödtext, citat, bild\*), valfria SEO-fält |
-| `activity` | Titel, kort text, ikon (fast lista om 6–8), sortering med drag-and-drop via `@sanity/orderable-document-list` |
-| `event` | Titel, beskrivning (max ~200 tecken), plats (förifylld "EFS-gården, Njutånger"), datum, starttid, valfri sluttid |
-| `recurringEvent` | Som `event` plus veckodag, startdatum, slutdatum och inställda datum |
+| Typ                        | Innehåll                                                                                                                                       |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `siteSettings` (singleton) | Adress, e-post, telefon, Facebook-URL, kartlänk, standardvärden för SEO                                                                        |
+| `homePage` (singleton)     | Hero (etikett, rubrik, ingress, bild\*), introtext för kalendern, introtext för verksamhet, Om oss (brödtext, citat, bild\*), valfria SEO-fält |
+| `activity`                 | Titel, kort text, ikon (fast lista om 6–8), sortering med drag-and-drop via `@sanity/orderable-document-list`                                  |
+| `event`                    | Titel, beskrivning (max ~200 tecken), plats (förifylld "EFS-gården, Njutånger"), datum, starttid, valfri sluttid                               |
+| `recurringEvent`           | Som `event` plus veckodag, startdatum, slutdatum och inställda datum                                                                           |
 
 \* Obligatoriskt fält, med alt-text.
 

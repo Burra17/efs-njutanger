@@ -6,14 +6,18 @@ Hemsida för EFS Njutånger med Next.js (App Router), TypeScript, Tailwind CSS v
 
 ## Kommandon
 
-| Kommando                 | Vad det gör                     |
-| ------------------------ | ------------------------------- |
-| `pnpm dev`               | Utvecklingsserver på port 3000  |
-| `pnpm build`             | Produktionsbygge                |
-| `pnpm start`             | Kör det byggda projektet lokalt |
-| `pnpm exec tsc --noEmit` | Typkontroll                     |
+| Kommando            | Vad det gör                             |
+| ------------------- | --------------------------------------- |
+| `pnpm dev`          | Utvecklingsserver på port 3000          |
+| `pnpm build`        | Produktionsbygge                        |
+| `pnpm start`        | Kör det byggda projektet lokalt         |
+| `pnpm lint`         | ESLint                                  |
+| `pnpm typecheck`    | Typkontroll med `tsc --noEmit`          |
+| `pnpm test`         | Vitest, en körning                      |
+| `pnpm format`       | Formaterar allt med Prettier            |
+| `pnpm format:check` | Kontrollerar formatering utan att ändra |
 
-Kör alltid pnpm, aldrig npm eller yarn. Kommandon för lint, format och test läggs till i #4 och förs då in här.
+Kör alltid pnpm, aldrig npm eller yarn. Tester ligger bredvid koden som `*.test.ts`.
 
 ## Mappstruktur
 
@@ -49,7 +53,7 @@ Grundreglerna för teknik och design står i SPEC under Teknik och Design. Utöv
 ## Definition of done
 
 - Alla "Klart när"-punkter i issuen är uppfyllda.
-- Typkontroll och bygge går igenom, liksom lint och test när de finns. CI är grön på PR:en.
+- `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check` och `pnpm build` går igenom. CI är grön på PR:en.
 - Ren logik har tester i Vitest.
 - UI-ändringar är kontrollerade i webbläsaren på mobil- och desktopbredd utan fel i konsolen och uppfyller WCAG 2.1 AA.
 - Code review är gjord och åtgärdad.
