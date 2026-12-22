@@ -13,6 +13,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@sanity/icons": "5.4.1",
     "@sanity/locale-sv-se": "1.2.41",
     "@sanity/vision": "7.1.0",
     "next": "16.5.3",
