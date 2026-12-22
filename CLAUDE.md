@@ -1,0 +1,57 @@
+@AGENTS.md
+
+# EFS Njutånger
+
+Hemsida för EFS Njutånger med Next.js (App Router), TypeScript, Tailwind CSS v4 och Sanity, hostad på Vercel. Vad som ska byggas och alla beslut om omfattning, design och innehåll står i [docs/SPEC.md](docs/SPEC.md). Läs den i stället för att gissa. Den här filen beskriver bara hur vi jobbar.
+
+## Kommandon
+
+| Kommando                 | Vad det gör                     |
+| ------------------------ | ------------------------------- |
+| `pnpm dev`               | Utvecklingsserver på port 3000  |
+| `pnpm build`             | Produktionsbygge                |
+| `pnpm start`             | Kör det byggda projektet lokalt |
+| `pnpm exec tsc --noEmit` | Typkontroll                     |
+
+Kör alltid pnpm, aldrig npm eller yarn. Kommandon för lint, format och test läggs till i #4 och förs då in här.
+
+## Mappstruktur
+
+```text
+docs/SPEC.md                 # specifikationen
+src/app/                     # sajten (routes, layout, globals.css)
+src/app/admin/[[...tool]]/   # Sanity Studio
+src/sanity/                  # scheman, klient, GROQ-queries
+scripts/                     # engångsskript, t.ex. seed
+```
+
+## Kodkonventioner
+
+Grundreglerna för teknik och design står i SPEC under Teknik och Design. Utöver dem gäller följande:
+
+- Kodkommentarer, identifierare och commits skrivs på engelska. All text som syns på sajten och i Studion skrivs på svenska.
+- Använd inte `any` eller `@ts-ignore`.
+- Komponenter är serverkomponenter som standard. Lägg till `"use client"` bara när komponenten behöver interaktivitet.
+- Färger och typsnitt hämtas från tokens i `@theme`, aldrig som hårdkodade hex-värden i komponenterna.
+- Det som SPEC kallar hårdkodat ligger i koden. Allt annat innehåll hämtas från Sanity.
+
+## Arbetsflöde per issue
+
+1. **Grilla först.** Läs issuen och SPEC. Om något är oklart, saknas eller avviker från SPEC frågar du användaren innan du skriver kod. Är issuen tydlig går du direkt vidare.
+2. **Branch.** Skapa en branch från en uppdaterad `main` med namnet `<typ>/<issue>-<kort-slug>`, till exempel `feat/21-hero`.
+3. **Implementera** tills issuens "Klart när"-punkter är uppfyllda.
+4. **Code review.** Granska din egen diff med `/code-review` och åtgärda det som kommer upp.
+5. **Användaren testar lokalt.** Stanna här och be användaren testa. Du committar ingenting innan användaren har godkänt.
+6. **Commit och PR.** Uppdatera först den dokumentation som påverkas av ändringen: `README.md`, `CLAUDE.md` och `docs/SPEC.md`. Committa sedan enligt Conventional Commits på engelska, pusha och öppna en PR på svenska med `Closes #<nr>`. Använd `/pr` för PR-texten.
+   - Ingen attribution: inga `Co-Authored-By`-rader och ingen rad om "Generated with Claude Code", varken i commits eller i PR:er.
+7. **CI och merge.** `main` är skyddad: en PR krävs, och CI måste vara grön innan merge. Om CI blir röd på PR:en fixar du det. Mergen gör användaren själv, med squash merge. Du mergar aldrig.
+
+## Definition of done
+
+- Alla "Klart när"-punkter i issuen är uppfyllda.
+- Typkontroll och bygge går igenom, liksom lint och test när de finns. CI är grön på PR:en.
+- Ren logik har tester i Vitest.
+- UI-ändringar är kontrollerade i webbläsaren på mobil- och desktopbredd utan fel i konsolen och uppfyller WCAG 2.1 AA.
+- Code review är gjord och åtgärdad.
+- Användaren har testat och godkänt ändringen.
+- Dokumentationen (`README.md`, `CLAUDE.md`, `docs/SPEC.md`) stämmer med ändringen innan PR:en skapas. Om till exempel kommandon, mappstruktur eller omfattning har ändrats ska det synas där.
