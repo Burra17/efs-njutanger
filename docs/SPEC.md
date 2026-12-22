@@ -75,8 +75,9 @@ Metadata per sida, `sitemap.ts`, `robots.ts` (blockerar `/admin`), JSON-LD (`Chu
 ## Arbetssätt
 
 - Publikt repo [Burra17/efs-njutanger](https://github.com/Burra17/efs-njutanger) och [projektboard](https://github.com/users/Burra17/projects/9) med milstolpen MVP.
-- `main` skyddas av ett ruleset: PR och grön CI krävs, endast squash merge. Vercel gör en preview-deploy per PR.
-- En issue blir en branch och en PR. Commits följer Conventional Commits på engelska. PR:er skrivs på svenska.
+- `main` skyddas av ett ruleset utan undantag. PR och grön CI (`ci`) krävs, och bara squash merge är tillåtet. Ingen review krävs (soloprojekt). Force push och radering av `main` är blockerade.
+- Brancher raderas automatiskt efter merge. Vercel gör en preview-deploy per PR.
+- En issue blir en branch och en PR. Commits följer Conventional Commits på engelska. PR-titeln blir committens titel på `main` och skrivs därför också som en Conventional Commit på engelska. PR-beskrivningen skrivs på svenska.
 - Sajten kör på Vercels domän tills en egen domän är köpt.
 
 ## Öppna frågor
