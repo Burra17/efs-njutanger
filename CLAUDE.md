@@ -6,16 +6,16 @@ Hemsida för EFS Njutånger med Next.js (App Router), TypeScript, Tailwind CSS v
 
 ## Kommandon
 
-| Kommando            | Vad det gör                             |
-| ------------------- | --------------------------------------- |
-| `pnpm dev`          | Utvecklingsserver på port 3000          |
-| `pnpm build`        | Produktionsbygge                        |
-| `pnpm start`        | Kör det byggda projektet lokalt         |
-| `pnpm lint`         | ESLint                                  |
-| `pnpm typecheck`    | Typkontroll med `tsc --noEmit`          |
-| `pnpm test`         | Vitest, en körning                      |
-| `pnpm format`       | Formaterar allt med Prettier            |
-| `pnpm format:check` | Kontrollerar formatering utan att ändra |
+| Kommando            | Vad det gör                                 |
+| ------------------- | ------------------------------------------- |
+| `pnpm dev`          | Utvecklingsserver på port 3000              |
+| `pnpm build`        | Produktionsbygge                            |
+| `pnpm start`        | Kör det byggda projektet lokalt             |
+| `pnpm lint`         | ESLint                                      |
+| `pnpm typecheck`    | Genererar Next-typer och kör `tsc --noEmit` |
+| `pnpm test`         | Vitest, en körning                          |
+| `pnpm format`       | Formaterar allt med Prettier                |
+| `pnpm format:check` | Kontrollerar formatering utan att ändra     |
 
 Kör alltid pnpm, aldrig npm eller yarn. Tester ligger bredvid koden som `*.test.ts`.
 
