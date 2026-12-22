@@ -11,10 +11,17 @@ Krav: Node 24 (se `.nvmrc`) och pnpm. Rätt pnpm-version (från `packageManager`
 ```bash
 corepack enable
 pnpm install
+cp .env.example .env.local   # fyll i Sanity-projektets ID
 pnpm dev
 ```
 
-Öppna sedan [http://localhost:3000](http://localhost:3000).
+Öppna sedan [http://localhost:3000](http://localhost:3000). Sanity Studio finns på [/admin](http://localhost:3000/admin).
+
+## Sanity
+
+Projekt-ID `v4nfo4fl`, dataset `production` (publikt läsbart). Miljövariablerna står i [.env.example](.env.example) och är satta i Vercel för Production och Preview. CI har samma publika värden i workflowet.
+
+CORS tillåter `http://localhost:3000`, `https://efs-njutanger.vercel.app` och `https://efs-njutanger-*-andre-petterssons-projects.vercel.app` (bara det egna Vercel-teamets previews), alla med credentials. Ändra med `pnpm exec sanity cors` efter `pnpm exec sanity login`.
 
 ## Scripts
 

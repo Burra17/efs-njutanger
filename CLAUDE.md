@@ -25,7 +25,9 @@ Kör alltid pnpm, aldrig npm eller yarn. Tester ligger bredvid koden som `*.test
 docs/SPEC.md                 # specifikationen
 docs/design/                 # designreferens (preview.html) och loggans förlaga
 .github/workflows/ci.yml     # CI-jobbet ci
-src/app/                     # sajten (routes, layout, globals.css)
+sanity.config.ts             # Studions konfiguration (sanity.cli.ts för CLI:t)
+src/app/                     # root-layout, globals.css och typsnitt
+src/app/(site)/              # sajtens sidor med header och footer
 src/app/admin/[[...tool]]/   # Sanity Studio
 src/assets/                  # statiska bilder som importeras, t.ex. kartbilden
 src/components/              # delade komponenter, t.ex. Logo

@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: 1
+      # Public Sanity identifiers, needed to build the Studio route.
+      NEXT_PUBLIC_SANITY_PROJECT_ID: v4nfo4fl
+      NEXT_PUBLIC_SANITY_DATASET: production
     steps:
       - uses: actions/checkout@v7
 
