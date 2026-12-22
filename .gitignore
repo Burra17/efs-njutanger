@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Sanity schema extract, input to TypeGen (the generated types are committed)
+/schema.json
