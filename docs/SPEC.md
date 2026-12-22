@@ -34,7 +34,7 @@ Kontaktformulär, YouTube eller livesändning, Swish och gåvor (redaktören til
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `siteSettings` (singleton) | Adress, e-post, telefon, Facebook-URL, standardvärden för SEO. Länkarna till Google Maps och Apple Kartor byggs från adressen.                 |
 | `homePage` (singleton)     | Hero (etikett, rubrik, ingress, bild\*), introtext för kalendern, introtext för verksamhet, Om oss (brödtext, citat, bild\*), valfria SEO-fält |
-| `activity`                 | Titel, kort text, ikon (fast lista om 6–8), sortering med drag-and-drop via `@sanity/orderable-document-list`                                  |
+| `activity`                 | Titel, kort text, ikon (fast lista om 7, se `src/lib/activity-icons.ts`), sortering med drag-and-drop via `@sanity/orderable-document-list`    |
 | `event`                    | Titel, beskrivning (max ~200 tecken), plats (förifylld "EFS-gården, Njutånger"), datum, starttid, valfri sluttid                               |
 | `recurringEvent`           | Som `event` plus veckodag, startdatum, slutdatum och inställda datum                                                                           |
 
