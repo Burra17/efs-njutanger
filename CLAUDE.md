@@ -30,6 +30,7 @@ sanity.config.ts             # Studions konfiguration (sanity.cli.ts för CLI:t)
 src/app/                     # root-layout, globals.css och typsnitt
 src/app/(site)/              # sajtens sidor med header och footer
 src/app/admin/[[...tool]]/   # Sanity Studio
+src/app/api/revalidate/      # webhook från Sanity som revaliderar cachen
 src/assets/                  # statiska bilder som importeras, t.ex. kartbilden
 src/components/              # delade komponenter, t.ex. Logo
 src/lib/                     # ren logik med tester

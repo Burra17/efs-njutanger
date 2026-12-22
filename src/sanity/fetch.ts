@@ -1,9 +1,7 @@
-import { cacheTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import type { ClientReturn, QueryParams } from "next-sanity";
+import type { CacheTag } from "@/lib/cache-tags";
 import { client } from "./client";
-
-// One tag per document type; the webhook (#19) revalidates the published type.
-export type CacheTag = "homePage" | "siteSettings" | "activity";
 
 type SanityFetchOptions<Q extends string> = {
   query: Q;
@@ -20,6 +18,9 @@ export async function sanityFetch<const Q extends string>({
   tags,
 }: SanityFetchOptions<Q>): Promise<ClientReturn<Q, unknown>> {
   "use cache";
+  // Hourly refresh so passed events drop off without a publish (SPEC: Publicering).
+  cacheLife("hours");
+  // Published changes revalidate these tags right away via /api/revalidate.
   cacheTag(...tags);
   return client.fetch(query, params);
 }
