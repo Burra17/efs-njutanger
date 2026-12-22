@@ -15,7 +15,7 @@ Innehållet redigeras av en icke-teknisk redaktör i Sanity Studio. Redaktören 
 - **Meny:** ankarlänkar på startsidan (Hem, Verksamhet, Om oss, Kontakt). Kalender länkar till `/kalender`.
 - Bara svenska.
 - Facebook länkas i footern.
-- **Karta:** statisk illustration med knapparna "Öppna i Google Maps" och "Öppna i Apple Kartor". Ingen inbäddad karta och inga cookies.
+- **Karta:** statisk kartbild från OpenStreetMap med en markör och källhänvisningen "© OpenStreetMap-bidragsgivare", plus knapparna "Öppna i Google Maps" och "Öppna i Apple Kartor". Ingen inbäddad karta och inga cookies. Bilden (`src/assets/hitta-hit-karta.png`) är skapad en gång av OSM-rutor på zoomnivå 16, centrerad på Njutångersvägen 30 (61,61239° N, 17,05076° E). Den görs om bara om adressen ändras.
 - **Tillgänglighet:** WCAG 2.1 AA är definition of done för varje UI-issue.
 
 ### Inte i MVP
@@ -32,7 +32,7 @@ Kontaktformulär, YouTube eller livesändning, Swish och gåvor (redaktören til
 
 | Typ                        | Innehåll                                                                                                                                       |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `siteSettings` (singleton) | Adress, e-post, telefon, Facebook-URL, kartlänk, standardvärden för SEO                                                                        |
+| `siteSettings` (singleton) | Adress, e-post, telefon, Facebook-URL, standardvärden för SEO. Länkarna till Google Maps och Apple Kartor byggs från adressen.                 |
 | `homePage` (singleton)     | Hero (etikett, rubrik, ingress, bild\*), introtext för kalendern, introtext för verksamhet, Om oss (brödtext, citat, bild\*), valfria SEO-fält |
 | `activity`                 | Titel, kort text, ikon (fast lista om 6–8), sortering med drag-and-drop via `@sanity/orderable-document-list`                                  |
 | `event`                    | Titel, beskrivning (max ~200 tecken), plats (förifylld "EFS-gården, Njutånger"), datum, starttid, valfri sluttid                               |
@@ -62,7 +62,8 @@ Designreferensen är previewn i [docs/design/preview.html](design/preview.html).
 
 - "Visa hela kalendern" länkar till `/kalender` i stället för att fälla ut fler händelser.
 - Ingen inloggningslänk och ingen admin-dialog.
-- Hitta hit är en statisk karta med två knappar, ingen inbäddad karta.
+- Hitta hit är en statisk kartbild från OpenStreetMap (se Omfattning) med två knappar, i stället för previewns rutnät. Ingen inbäddad karta.
+- Copyright-raden är "© EFS Njutånger", utan årtal och utan texten "Förhandsvisning av hemsida".
 - Bilderna laddas upp till Sanity. Ingen hotlinking från Unsplash.
 
 Övrigt:
@@ -95,4 +96,4 @@ Metadata per sida, `sitemap.ts`, `robots.ts` (blockerar `/admin`), JSON-LD (`Chu
 ## Öppna frågor
 
 - Ska Swish eller gåvor finnas med? Redaktören bestämmer.
-- Riktig adress, telefon, Facebook-URL och riktiga bilder.
+- Telefonnummer och riktiga bilder. Adress, e-post och Facebook-URL är kända och ligger som platshållardata i `src/components/site-settings.ts` tills #24 flyttar dem till Sanity.
