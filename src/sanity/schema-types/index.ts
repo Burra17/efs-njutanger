@@ -1,6 +1,11 @@
 import type { SchemaTypeDefinition } from "sanity";
+import { activity } from "./activity";
 import { homePage } from "./home-page";
 import { siteSettings } from "./site-settings";
 
-// activity comes in #17, event and recurringEvent in #26.
-export const schemaTypes: SchemaTypeDefinition[] = [homePage, siteSettings];
+// event and recurringEvent come in #26.
+export const schemaTypes: SchemaTypeDefinition[] = [
+  homePage,
+  activity,
+  siteSettings,
+];
