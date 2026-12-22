@@ -32,3 +32,7 @@ pnpm dev
 ## CI
 
 GitHub Actions kör kontrollerna i tabellen ovan (utom `dev`, `start` och `format`) på varje PR och vid push till `main` ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+
+## Deploy
+
+Vercel är kopplat till repot. Varje push till `main` deployas till produktion på [efs-njutanger.vercel.app](https://efs-njutanger.vercel.app), och varje PR får en egen preview-deploy med en länk i PR:en. Det finns ingen Vercel-konfiguration i repot, eftersom projektet använder Vercels standardinställningar för Next.js.

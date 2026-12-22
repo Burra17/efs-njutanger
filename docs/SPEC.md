@@ -78,7 +78,7 @@ Metadata per sida, `sitemap.ts`, `robots.ts` (blockerar `/admin`), JSON-LD (`Chu
 - `main` skyddas av ett ruleset utan undantag. PR och grön CI (`ci`) krävs, och bara squash merge är tillåtet. Ingen review krävs (soloprojekt). Force push och radering av `main` är blockerade.
 - Brancher raderas automatiskt efter merge. Vercel gör en preview-deploy per PR.
 - En issue blir en branch och en PR. Commits följer Conventional Commits på engelska. PR-titeln blir committens titel på `main` och skrivs därför också som en Conventional Commit på engelska. PR-beskrivningen skrivs på svenska.
-- Sajten kör på Vercels domän tills en egen domän är köpt.
+- Sajten kör på Vercels domän, [efs-njutanger.vercel.app](https://efs-njutanger.vercel.app), tills en egen domän är köpt.
 
 ## Öppna frågor
 
