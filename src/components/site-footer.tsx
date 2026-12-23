@@ -3,9 +3,10 @@ import type { ReactNode } from "react";
 import mapImage from "@/assets/hitta-hit-karta.png";
 import { appleMapsUrl, googleMapsUrl } from "@/lib/map-links";
 import { telHref } from "@/lib/phone";
+import { sanityFetch } from "@/sanity/fetch";
+import { siteSettingsQuery } from "@/sanity/queries";
 import { Logo } from "./logo";
 import { NavLink } from "./nav-link";
-import { siteSettings } from "./site-settings";
 
 const quickLinks = [
   { label: "Kommande händelser", href: "/#kalender" },
@@ -16,9 +17,15 @@ const quickLinks = [
 const focusRing =
   "rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
-export function SiteFooter() {
-  const { streetAddress, postalArea, email, phone, facebookUrl } = siteSettings;
-  const mapQuery = `${streetAddress}, ${postalArea}`;
+export async function SiteFooter() {
+  // null until the editor has published Inställningar; contact details are then hidden.
+  const settings = await sanityFetch({
+    query: siteSettingsQuery,
+    tags: ["siteSettings"],
+  });
+  const { email, phone, facebookUrl } = settings ?? {};
+  const mapQuery =
+    settings && `${settings.streetAddress}, ${settings.postalArea}`;
 
   return (
     <footer
@@ -36,38 +43,40 @@ export function SiteFooter() {
               Välkommen att höra av dig eller titta förbi någon av våra
               samlingar.
             </p>
-            <ul className="space-y-3 text-sm text-stone-200 sm:text-base">
-              <li className="flex items-start gap-3">
-                <PinIcon className="mt-0.5 size-5 shrink-0 text-ochre" />
-                <span>
-                  {streetAddress}
-                  <br />
-                  {postalArea}
-                </span>
-              </li>
-              {email && (
-                <li className="flex items-center gap-3">
-                  <MailIcon className="size-5 shrink-0 text-ochre" />
-                  <a
-                    href={`mailto:${email}`}
-                    className={`underline-offset-4 hover:text-white hover:underline ${focusRing}`}
-                  >
-                    {email}
-                  </a>
+            {settings && (
+              <ul className="space-y-3 text-sm text-stone-200 sm:text-base">
+                <li className="flex items-start gap-3">
+                  <PinIcon className="mt-0.5 size-5 shrink-0 text-ochre" />
+                  <span>
+                    {settings.streetAddress}
+                    <br />
+                    {settings.postalArea}
+                  </span>
                 </li>
-              )}
-              {phone && (
-                <li className="flex items-center gap-3">
-                  <PhoneIcon className="size-5 shrink-0 text-ochre" />
-                  <a
-                    href={telHref(phone)}
-                    className={`underline-offset-4 hover:text-white hover:underline ${focusRing}`}
-                  >
-                    {phone}
-                  </a>
-                </li>
-              )}
-            </ul>
+                {email && (
+                  <li className="flex items-center gap-3">
+                    <MailIcon className="size-5 shrink-0 text-ochre" />
+                    <a
+                      href={`mailto:${email}`}
+                      className={`underline-offset-4 hover:text-white hover:underline ${focusRing}`}
+                    >
+                      {email}
+                    </a>
+                  </li>
+                )}
+                {phone && (
+                  <li className="flex items-center gap-3">
+                    <PhoneIcon className="size-5 shrink-0 text-ochre" />
+                    <a
+                      href={telHref(phone)}
+                      className={`underline-offset-4 hover:text-white hover:underline ${focusRing}`}
+                    >
+                      {phone}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            )}
           </div>
 
           <div>
@@ -97,14 +106,16 @@ export function SiteFooter() {
               Hitta hit
             </h2>
             <StaticMap />
-            <div className="mt-4 flex flex-wrap gap-3">
-              <FooterButton href={googleMapsUrl(mapQuery)}>
-                Öppna i Google Maps
-              </FooterButton>
-              <FooterButton href={appleMapsUrl(mapQuery)}>
-                Öppna i Apple Kartor
-              </FooterButton>
-            </div>
+            {mapQuery && (
+              <div className="mt-4 flex flex-wrap gap-3">
+                <FooterButton href={googleMapsUrl(mapQuery)}>
+                  Öppna i Google Maps
+                </FooterButton>
+                <FooterButton href={appleMapsUrl(mapQuery)}>
+                  Öppna i Apple Kartor
+                </FooterButton>
+              </div>
+            )}
           </div>
         </div>
 
