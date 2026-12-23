@@ -66,6 +66,7 @@ Designreferensen är previewn i [docs/design/preview.html](design/preview.html).
 - Copyright-raden är "© EFS Njutånger", utan årtal och utan texten "Förhandsvisning av hemsida".
 - Bilderna laddas upp till Sanity. Ingen hotlinking från Unsplash.
 - Heron har en mörkare overlay än previewn, så att texten klarar WCAG AA även mot en helt vit bild. Om Startsida inte är publicerad visas rubriken "EFS Njutånger" på mörkgrön bakgrund.
+- Vår verksamhet visar högst tre kort per rad, och en rad som inte är full centreras. Ikonrutorna är varannan grön, varannan gul. Finns inga publicerade verksamheter döljs sektionen.
 
 Övrigt:
 

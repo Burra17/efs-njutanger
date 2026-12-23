@@ -1,12 +1,21 @@
+import { Activities } from "@/components/activities";
 import { Hero } from "@/components/hero";
 import { sanityFetch } from "@/sanity/fetch";
-import { homePageQuery } from "@/sanity/queries";
+import { activitiesQuery, homePageQuery } from "@/sanity/queries";
 
 export default async function HomePage() {
-  const homePage = await sanityFetch({
-    query: homePageQuery,
-    tags: ["homePage"],
-  });
+  const [homePage, activities] = await Promise.all([
+    sanityFetch({ query: homePageQuery, tags: ["homePage"] }),
+    sanityFetch({ query: activitiesQuery, tags: ["activity"] }),
+  ]);
 
-  return <Hero content={homePage} />;
+  return (
+    <>
+      <Hero content={homePage} />
+      <Activities
+        intro={homePage?.activitiesIntro ?? null}
+        activities={activities}
+      />
+    </>
+  );
 }
