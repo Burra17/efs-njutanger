@@ -1,3 +1,4 @@
+import { About } from "@/components/about";
 import { Activities } from "@/components/activities";
 import { Hero } from "@/components/hero";
 import { sanityFetch } from "@/sanity/fetch";
@@ -16,6 +17,7 @@ export default async function HomePage() {
         intro={homePage?.activitiesIntro ?? null}
         activities={activities}
       />
+      {homePage && <About content={homePage} />}
     </>
   );
 }
