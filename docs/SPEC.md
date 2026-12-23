@@ -44,6 +44,9 @@ Kontaktformulär, YouTube eller livesändning, Swish och gåvor (redaktören til
 
 - En enskild händelse med **samma datum och starttid** som ett återkommande tillfälle ersätter det tillfället.
 - Datum och tider sparas som lokal svensk tid (strängar som `"2026-12-20"` och `"11:00"`), inte UTC. Logiken räknar i Europe/Stockholm.
+- Återkommande verksamhet sker varje vecka. Det som sker mer sällan läggs in som enskilda händelser. Första tillfället är den första valda veckodagen från och med startdatumet. Slutdatumet är valfritt och räknas med.
+- Tider väljs i en lista med kvartssteg från 06:00 till 23:45. Sluttiden måste vara efter starttiden, så händelser över midnatt anges utan sluttid.
+- Ett inställt datum måste vara rätt veckodag och ligga inom perioden.
 - Passerade händelser döljs på sajten men raderas inte. Studion visar dem i en egen vy, Tidigare händelser.
 
 ### Hårdkodat

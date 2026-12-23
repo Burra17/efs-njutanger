@@ -15,11 +15,24 @@ export const structure: StructureResolver = (S, context) =>
         .title("Kalender")
         .icon(CalendarIcon)
         .child(
-          S.component(() => (
-            <ComingSoon text="Här kommer händelserna och den återkommande verksamheten." />
-          ))
+          S.list()
             .id("kalender")
-            .title("Kalender"),
+            .title("Kalender")
+            .items([
+              S.documentTypeListItem("event")
+                .title("Händelser")
+                .child(
+                  S.documentTypeList("event")
+                    .title("Händelser")
+                    .defaultOrdering([
+                      { field: "date", direction: "asc" },
+                      { field: "startTime", direction: "asc" },
+                    ]),
+                ),
+              S.documentTypeListItem("recurringEvent").title(
+                "Återkommande verksamhet",
+              ),
+            ]),
         ),
       // Drag-and-drop order; new activities are placed last.
       orderableDocumentListDeskItem({
@@ -33,8 +46,3 @@ export const structure: StructureResolver = (S, context) =>
       S.divider(),
       S.listItem().singleton("siteSettings").title("Inställningar"),
     ]);
-
-// Placeholder pane until the calendar types exist (#26).
-function ComingSoon({ text }: { text: string }) {
-  return <p style={{ padding: "1.25rem", margin: 0 }}>{text}</p>;
-}
