@@ -8,7 +8,7 @@ type SiteLinkProps = {
   children: ReactNode;
 };
 
-// Hash links ("/#…") use a plain <a> so the browser moves the focus start point
+// Hash links ("/#…", "#…") use a plain <a> so the browser moves the focus start point
 // to the target section; Next's <Link> only scrolls. Routes use <Link>.
 export function SiteLink({
   href,
@@ -16,7 +16,7 @@ export function SiteLink({
   onClick,
   children,
 }: SiteLinkProps) {
-  if (href.startsWith("/#")) {
+  if (href.startsWith("/#") || href.startsWith("#")) {
     return (
       <a href={href} className={className} onClick={onClick}>
         {children}
