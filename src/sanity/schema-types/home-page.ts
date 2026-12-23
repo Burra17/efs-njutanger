@@ -44,9 +44,9 @@ export const homePage = defineType({
     }),
     imageWithAlt({
       name: "heroImage",
-      title: "Bild",
+      title: "Hero-bild",
       description:
-        "Stor bild bakom rubriken. Välj vad som är viktigast i bilden med ”hotspot”, så syns det även på mobilen.",
+        "Den stora bilden högst upp, bakom rubriken. Använd en liggande bild, helst 2400 × 1600 pixlar eller större. Välj vad som är viktigast i bilden med ”hotspot”, så syns det även på mobilen.",
       group: "hero",
       required: true,
     }),
@@ -123,9 +123,9 @@ export const homePage = defineType({
     }),
     imageWithAlt({
       name: "aboutImage",
-      title: "Bild",
+      title: "Om oss-bild",
       description:
-        "Bilden bredvid texten om församlingen. Välj vad som är viktigast i bilden med ”hotspot”.",
+        "Bilden bredvid texten om församlingen, längre ner på sidan. Använd en bild som är minst 1200 pixlar bred. Välj vad som är viktigast i bilden med ”hotspot”.",
       group: "about",
       required: true,
     }),
