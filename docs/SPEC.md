@@ -15,7 +15,7 @@ Innehållet redigeras av en icke-teknisk redaktör i Sanity Studio. Redaktören 
 - **Meny:** ankarlänkar på startsidan (Hem, Verksamhet, Om oss, Kontakt). Kalender länkar till `/kalender`.
 - Bara svenska.
 - Facebook länkas i footern.
-- **Karta:** statisk kartbild från OpenStreetMap med en markör och källhänvisningen "© OpenStreetMap-bidragsgivare", plus knapparna "Öppna i Google Maps" och "Öppna i Apple Kartor". Ingen inbäddad karta och inga cookies. Bilden (`src/assets/hitta-hit-karta.png`) är skapad en gång av OSM-rutor på zoomnivå 16, centrerad på Njutångersvägen 30 (61,61239° N, 17,05076° E). Den görs om bara om adressen ändras.
+- **Karta:** statisk kartbild från OpenStreetMap med en markör och källhänvisningen "© OpenStreetMap-bidragsgivare", plus knapparna "Öppna i Google Maps" och "Öppna i Apple Kartor". Ingen inbäddad karta och inga cookies. Bilden (`src/assets/hitta-hit-karta.png`) är skapad en gång av OSM-rutor på zoomnivå 16, centrerad på Njutångersvägen 30 (61,61239° N, 17,05076° E). Den görs om bara om adressen ändras, och då uppdateras även alt-texten i `src/components/site-footer.tsx`.
 - **Tillgänglighet:** WCAG 2.1 AA är definition of done för varje UI-issue.
 
 ### Inte i MVP
@@ -68,6 +68,7 @@ Designreferensen är previewn i [docs/design/preview.html](design/preview.html).
 - Heron har en mörkare overlay än previewn, så att texten klarar WCAG AA även mot en helt vit bild. Om Startsida inte är publicerad visas rubriken "EFS Njutånger" på mörkgrön bakgrund.
 - Vår verksamhet visar högst tre kort per rad, och en rad som inte är full centreras. Ikonrutorna är varannan grön, varannan gul. Finns inga publicerade verksamheter döljs sektionen.
 - Om oss döljs tills det finns en brödtext. Länkar i texten öppnas i samma flik, och citattecknen runt citatet läggs till i koden.
+- Tomma kontaktfält döljs i footern. Om Inställningar inte är publicerad döljs hela kontaktlistan, Facebook-knappen och kartknapparna. Kartbilden visas ändå.
 
 Övrigt:
 
@@ -99,4 +100,4 @@ Metadata per sida, `sitemap.ts`, `robots.ts` (blockerar `/admin`), JSON-LD (`Chu
 ## Öppna frågor
 
 - Ska Swish eller gåvor finnas med? Redaktören bestämmer.
-- Telefonnummer och riktiga bilder. Adress, e-post och Facebook-URL är kända och ligger som platshållardata i `src/components/site-settings.ts` tills #24 flyttar dem till Sanity.
+- Telefonnummer och riktiga bilder. De läggs in i Studion utan kodändring.
